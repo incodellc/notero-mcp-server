@@ -5,6 +5,7 @@ import {
 import { formatDate, formatSeconds } from '../../../shared/time.utils.js';
 import type { Recording } from '../recording.types.js';
 
+/** Recording.duration is stored in seconds. */
 function formatDuration(seconds: number | null): string {
   if (seconds === null) return FormatterFallbackValues.EmptyValue;
   return formatSeconds(seconds);
