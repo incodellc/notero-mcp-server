@@ -2,6 +2,7 @@ export interface Recording {
   id: string;
   displayName: string | null;
   createdAt: string;
+  /** Recording length in seconds. */
   duration: number | null;
   externalBot: { type: string } | null;
 }

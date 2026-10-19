@@ -9,6 +9,7 @@ import type {
   TranscriptionSegment,
 } from '../recording.types.js';
 
+/** Recording.duration is stored in seconds. */
 function formatDuration(seconds: number | null): string {
   if (seconds === null) return FormatterFallbackValues.EmptyValue;
   return formatSeconds(seconds);
