@@ -12,5 +12,5 @@ export async function authenticationMiddleware(
 ): Promise<AuthenticatedContext> {
   const token = extractBearerToken(request);
   const claims = await verifyAccessToken(token);
-  return createAuthenticatedContext(claims);
+  return createAuthenticatedContext(claims, token);
 }

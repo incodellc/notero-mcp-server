@@ -4,9 +4,7 @@ export const AuthenticationHeaders = {
 
 export const AuthenticationOutboundHeaders = {
   ServiceAuthorization: 'Authorization',
-  OrganizationId: 'X-Organization-Id',
-  UserId: 'X-User-Id',
-  UserEmail: 'X-User-Email',
+  UserAccessToken: 'X-MCP-User-Access-Token',
 } as const;
 
 export const AuthenticationRoutes = {

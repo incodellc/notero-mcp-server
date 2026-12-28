@@ -80,6 +80,8 @@ jobs:
       - name: Create environment file from secrets
         run: |
           cat > /tmp/.env.production << EOF
+          # Must be the Nest container on interview-manager-network, e.g. http://server:8000
+          # (no public /api prefix). Rotate NOTERO_SERVICE_TOKEN with MCP_OAUTH_SERVICE_CREDENTIAL.
           NOTERO_API_URL=${{ secrets.NOTERO_API_URL }}
           MCP_PUBLIC_URL=${{ secrets.MCP_PUBLIC_URL }}
           NOTERO_AUTH_ISSUER_URL=${{ secrets.NOTERO_AUTH_ISSUER_URL }}

@@ -94,14 +94,13 @@ export async function verifyAccessToken(
 
 export async function createAuthenticatedContext(
   claims: AccessTokenClaims,
+  accessToken: string,
 ): Promise<AuthenticatedContext> {
   const http = new HttpService({
     baseUrl: environment.NOTERO_API_URL,
     headers: {
       [AuthenticationOutboundHeaders.ServiceAuthorization]: `${HTTP_BEARER_TOKEN_PREFIX}${environment.NOTERO_SERVICE_TOKEN}`,
-      [AuthenticationOutboundHeaders.OrganizationId]: claims.organizationId,
-      [AuthenticationOutboundHeaders.UserId]: claims.userId,
-      [AuthenticationOutboundHeaders.UserEmail]: claims.email,
+      [AuthenticationOutboundHeaders.UserAccessToken]: accessToken,
       [HttpHeaders.ContentType]: MimeTypes.Json,
     },
   });
