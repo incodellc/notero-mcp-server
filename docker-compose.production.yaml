@@ -10,6 +10,10 @@ services:
     env_file:
       - .env.production
     restart: unless-stopped
+    # Reach Nest as http://server:8000 on this network (NOTERO_API_URL).
+    # /api/internal is not published on Traefik; do not use the public /api origin.
+    networks:
+      - interview-manager-network
     healthcheck:
       test:
         [
@@ -20,3 +24,8 @@ services:
       timeout: 10s
       retries: 3
       start_period: 20s
+
+networks:
+  interview-manager-network:
+    name: interview-manager-network
+    external: true
